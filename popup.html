@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: Arial; width: 300px; padding: 10px; }
+    .file { padding: 6px; cursor: pointer; border-bottom: 1px solid #eee; }
+    .file:hover { background: #f0f0f0; }
+  </style>
+</head>
+<body>
+
+<h3 id="status">Loading...</h3>
+
+<button id="loadFiles">Browse Drive</button>
+<div id="fileList"></div>
+
+<hr>
+
+<h4>Mode</h4>
+<select id="mode">
+  <option value="structured">Structured Notes</option>
+  <option value="summarize">Summarize</option>
+  <option value="explain">Explain</option>
+  <option value="custom">Custom Prompt</option>
+  <option value="raw">Raw Text(no AI formatting)</option>
+</select>
+
+<input id="customPrompt" placeholder="Custom prompt (optional)" />
+<h4>Section Mode</h4>
+<select id="sectionMode">
+  <option value="ai">Auto (AI decides)</option>
+  <option value="manual">Manual</option>
+</select>
+
+<h4>Section</h4>
+<input id="section" placeholder="Section" />
+<input id="subsection" placeholder="Subsection" />
+<hr>
+
+<h4>Preview</h4>
+<div id="previewBox" style="max-height:200px; overflow:auto; border:1px solid #ccc; padding:5px;"></div>
+
+<button id="confirm">Confirm Save</button>
+<button id="cancel">Cancel</button>
+</body>
+<script src="popup.js"></script>
+</html>

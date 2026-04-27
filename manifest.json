@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "AI Website Notes Collector",
+  "version": "1.0",
+  "description": "Save selected text from websites into Google Drive with AI formatting and smart sectioning.",
+
+  "permissions": [
+    "tabs",
+    "storage",
+    "identity",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://api.groq.com/*",
+    "https://docs.google.com/*",
+    "https://accounts.google.com/*",
+    "https://apis.google.com/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_icon": "download.png",
+    "default_popup": "popup.html",
+    "default_title": "AI Notes Collector"
+
+    
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+     "oauth2": {
+    "client_id":"",
+    
+    "scopes": [
+      "https://www.googleapis.com/auth/drive",
+      "https://www.googleapis.com/auth/documents"
+    ]
+  }
+  
+}
+
+  
